@@ -1,4 +1,4 @@
-# Dag 1  
+# Dag 1  (25 augustus)
 ### Uitleg over de aankomende 6 weken.  
 
 **Schema aankomende 2 weken.**  
@@ -105,12 +105,10 @@
 * Vragen ingekort.
 * Antwoorden ingekort/opgeschoond.
 
-# Dag 2
-### Recap Project Tech
-### Werk
-* Index.js gelinked met de dataset.
-* (Met hulp van Robert) oogkleuren opgehaald uit de dataset.
-* Oogkleuren naar lowercase omgezet.
+# Dag 2 (26 augustus)
+Vandaag hebben we een recap gedaan van Project Tech. We zijn aan de slag gegaan met het schoonmaken van de dataset in JavaScript. Hierbij heb ik de dataset lokaal opgehaald in de index.js. Vervolgens heb ik een poging gedaan om de vragen (keys) uit de dataset per object op te halen met een forEach loop. Dit werkte bij één object in een console log, maar niet in de forEach loop. Robert heeft deze code hergeschreven om voor één object meteen de vraag op te halen, een nieuwe key aan te maken, de waarde uit de oude vraag hieraan te koppelen en de oude vraag te verwijderen.
+Deze code heb ik in een loop gezet en vervolgens in lowercase gezet en de spaties weggehaald.
+
 ~~~js
 const data = require("./dataset.json");
 const old_key = "Wat is je oogkleur?";
@@ -133,3 +131,5 @@ for (let i = 0; i < data.length; i++) {
 
 console.log(oogkleuren);
 ~~~
+
+![Terminal](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/images/Terminal.PNG)
