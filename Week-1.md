@@ -133,3 +133,44 @@ console.log(oogkleuren);
 ~~~
 
 ![Terminal](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/images/Terminal.PNG)
+
+# Dag 3  
+
+### Uitleg
+Vandaag hebben we een uitleg gekregen over functional programming. Dit betekent kortom dat je je Javascript schrijft in pure functies. Een pure functie gebruikt geen global scope en mag geen informatie in de global scope aanpassen.  
+
+### Werk  
+Ik heb mijn code aangepast door het in een functie te zetten, aangezien we moeten werken met functional programming. Verder wilde ik vandaag ook de informatie in de console weergeven in de browser, maar ik liep tegen een aantal problemen aan. Ik had de dataset ingeladen met ``require()``, maar dit werkte niet in de browser, dus toen probeerde ik ``fetch()`` te gebruiken, maar hier had ik een package nodig die ik moest importeren met ``import fetch from node-fetch``, terwijl dit blijkbaar niet mogelijk is in Node. Ik kreeg als oplossing hiervoor ''You can use ``require()`` instead''. .    . dus toen heb ik besloten Node eruit te gooien en gewoon plain JavaScript te gebruiken. Het was nogal een gedoe om dit te doen (omdat ik niet goed begreep hoe Github Desktop en Node werkte). Vervolgens heb ik geprobeerd de array met oogkleuren in de browser weer te geven, maar dit werkte niet. Als ik handmatig iets in de array zette, dan werd dit weergegeven, maar de oogkleuren die in de array zijn gepushed werden niet weergegeven. Bart is later nog even langsgekomen om te vragen hoe hij iets van JS in HTML zet en toen bleek dat hij hetzelfde probleem had als ik. Hij liet mij zien dat mijn array eigenlijk een object is, maar we zijn er niet uitgekomen waarom dit zo is en waarom het niet wordt weergegeven in de browser.
+
+```js
+function loopEdit(old_key, new_key, eyecolours) {
+  old_key = "Wat is je oogkleur?";
+  new_key = "eyecolour";
+  eyecolours = ['gsdf', 'test', 'waarom werkt dit niet'];
+
+  fetch("./dataset.json")
+    .then((response) => response.json())
+    .then (function (data)
+  {
+    for (let i = 0; i < data.length; i++) {
+      if (old_key !== new_key) {
+        Object.defineProperty(
+          data[i],
+          new_key,
+          Object.getOwnPropertyDescriptor(data[i], old_key)
+        );
+        delete data[i][old_key];
+      }
+    }
+    for (let i = 0; i < data.length; i++) {
+      eyecolours.push(data[i].eyecolour.replace(/\s/g, "").toLowerCase());
+    }
+  });
+
+  console.log(eyecolours);
+  document.getElementById('test').innerHTML = eyecolours;
+}
+loopEdit();
+```
+
+![Browser](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/images/browser.PNG)
