@@ -1,4 +1,4 @@
-# Dag 1  (25 augustus)
+# Dag 1  (25 oktober)
 ### Uitleg over de aankomende 6 weken.  
 
 **Schema aankomende 2 weken.**  
@@ -105,7 +105,7 @@
 * Vragen ingekort.
 * Antwoorden ingekort/opgeschoond.
 
-# Dag 2 (26 augustus)
+# Dag 2 (26 oktober)
 Vandaag hebben we een recap gedaan van Project Tech. We zijn aan de slag gegaan met het schoonmaken van de dataset in JavaScript. Hierbij heb ik de dataset lokaal opgehaald in de index.js. Vervolgens heb ik een poging gedaan om de vragen (keys) uit de dataset per object op te halen met een forEach loop. Dit werkte bij één object in een console log, maar niet in de forEach loop. Robert heeft deze code hergeschreven om voor één object meteen de vraag op te halen, een nieuwe key aan te maken, de waarde uit de oude vraag hieraan te koppelen en de oude vraag te verwijderen.
 Deze code heb ik in een loop gezet en vervolgens in lowercase gezet en de spaties weggehaald.
 
@@ -134,7 +134,7 @@ console.log(oogkleuren);
 
 ![Terminal](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/images/Terminal.PNG)
 
-# Dag 3  
+# Dag 3 (27 oktober)
 
 ### Uitleg
 Vandaag hebben we een uitleg gekregen over functional programming. Dit betekent kortom dat je je Javascript schrijft in pure functies. Een pure functie gebruikt geen global scope en mag geen informatie in de global scope aanpassen.  
