@@ -182,7 +182,7 @@ Vandaag heb ik de for-loops omgezet naar map(), omdat dit minder code kost. Daar
 (Vroeg naar huis gegaan vandaag.)
 
 # Dag 5 (29 oktober)
-Vandaag heb ik om feedback gevraagd op mijn code. Hier kwam uit dat ik mijn code moet opsplitsen in verschillende functies in plaats van één lange functie. Ik heb zo elke actie in een functie gezet. Helaas werkt het nog niet, omdat ik een error krijg als ik twee functies in de `.then(data => ...`.
+Vandaag heb ik om feedback gevraagd op mijn code. Hier kwam uit dat ik mijn code moet opsplitsen in verschillende functies in plaats van één lange functie. Ik heb zo elke actie in een functie gezet. Helaas werkt het nog niet, omdat ik een error krijg als ik twee functies in de `.then(data => ...`. Ik denk echter dat deze error gewoon een typo is.
 Ook krijg ik een error als ik er één functie in zet, namelijk 'index.js:15 Uncaught TypeError: Cannot read properties of undefined (reading 'map')'. Ik heb hier nog geen oplossing voor kunnen vinden.
 
 ~~~js
