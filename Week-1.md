@@ -176,3 +176,9 @@ loopEdit();
 ```
 
 ![Browser](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/images/browser.PNG)
+
+# Dag 4 (28 oktober)
+Vandaag heb ik de for-loops omgezet naar map(), omdat dit minder code kost. Daarbij heb ik de array eindelijk in de HTML kunnen zetten door de `document.getElementById('test').innerHTML = eyecolours;` in de tweede map() te zetten.  
+(Vroeg naar huis gegaan vandaag.)
+
+# Dag 5 (29 oktober)
