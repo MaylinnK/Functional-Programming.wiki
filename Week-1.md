@@ -182,3 +182,59 @@ Vandaag heb ik de for-loops omgezet naar map(), omdat dit minder code kost. Daar
 (Vroeg naar huis gegaan vandaag.)
 
 # Dag 5 (29 oktober)
+Vandaag heb ik om feedback gevraagd op mijn code. Hier kwam uit dat ik mijn code moet opsplitsen in verschillende functies in plaats van één lange functie. Ik heb zo elke actie in een functie gezet. Helaas werkt het nog niet, omdat ik een error krijg als ik twee functies in de `.then(data => ...`.
+Ook krijg ik een error als ik er één functie in zet, namelijk 'index.js:15 Uncaught TypeError: Cannot read properties of undefined (reading 'map')'. Ik heb hier nog geen oplossing voor kunnen vinden.
+
+~~~js
+function getData() {
+  // Fetch dataset
+  fetch("./dataset.json")
+    .then(response => response.json())
+    .then(data =>
+      editKeys("Wat is je oogkleur?", "eyecolour", data),
+      cleanData([], data)
+      )
+}
+
+getData();
+
+function editKeys(old_key, new_key, data) {
+  // Add new key with old key's value, remove old key
+  data.map(function (submit) {
+    if (old_key !== new_key) {
+      Object.defineProperty(
+        submit,
+        new_key,
+        Object.getOwnPropertyDescriptor(submit, old_key)
+      );
+      delete submit[old_key];
+    }
+    console.log(data[0])
+  });
+}
+
+editKeys("Wat is je oogkleur?", "eyecolour");
+
+function cleanData(eyecolours, data) {
+  // Removes whitespace and capitalization
+  data.map(function (submit) {
+    eyecolours.push(submit.eyecolour.replace(/\s/g, "").toLowerCase());
+    document.getElementById("test").innerHTML = eyecolours;
+  });
+  // console.log(eyecolours)
+  return eyecolours;
+}
+
+cleanData([]);
+
+// async function filter() {
+//   // const filterValue = document.forms["filterForm"]["colour"].value;
+//   // await console.log(editLoop());
+//   // loopEdit.filter(function () {
+//   //     return eyecolours == filterValue;
+//   // });
+//   // console.log(filter);
+// }
+// filter();
+
+~~~
