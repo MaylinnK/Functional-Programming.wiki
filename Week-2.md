@@ -76,7 +76,7 @@ function getData() {
     })
     .then((data) => {
       getUrls([], [], data.results); // Pushes berry URL's into an array
-      getBerryData([]); // Loops through arrays and extracts data from them
+      getBerryData([]); // Loops through urls and extracts data from them
     });
 }
 
