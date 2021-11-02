@@ -63,4 +63,37 @@ Verder heb ik ook een poging gedaan om de oogkleuren te filteren, maar dit lukte
 Ik wil iets gaan doen met muziek, dus de eerste API waar ik aan dacht was de Spotify API. Ik kreeg echter het advies om met LastFM te werken of met Soundcloud. Uiteindelijk koos ik voor LastFM, omdat Soundcloud meer gefocused leek op het uploaden van audio bestanden naar de Soundcloud en ik wil meer iets doen met bestaande muziek/zangers.
 
 # Dag 7 (2 november)
-...
+We hebben vandaag een uitleg gehad over async/await en promises. Dit heb ik geprobeerd toe te passen met het ophalen van de LastFM API, maar met enorm veel geklooi is het niet gelukt. Mijn teamgenoot die dezelfde API gebruikt, gebruikt Node dus dit kan ik niet nadoen. Ik hoorde tijdens het klooien over iemand die een openbare Pokemon API heeft gebruikt, namelijk PokeAPI. Ik heb deze even bekeken en het zag er erg leuk uit (ik ben een grote Pokemon fan).   
+Het ophalen van de data ging supermakkelijk bij deze API. Ik ga proberen de data van de berries op te halen en te laten zien in de HTML.  
+Tot nu toe heb ik de namen van de berries op kunnen halen, maar het ophalen van de informatie per berry gaat moeilijker. De link die ik nu gebruik om de data op te halen bevat de namen van alle berries + een link per berry naar de details van deze berry. Ik moet dus door deze links zien te loopen en de informatie eruit ophalen. Hoe ik dit ga doen weet ik nog niet precies, maar ik heb wel al een begin gemaakt.
+
+~~~js
+function getData() {
+  // Fetch Pokemon berries dataset
+  fetch("https://pokeapi.co/api/v2/berry/")
+    .then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      getUrls([], [], data.results); // Pushes berry URL's into an array
+      getBerryData([]); // Loops through arrays and extracts data from them
+    });
+}
+
+getData();
+
+function getUrls(berries, urls, data) {
+  berries = Object.keys(data);
+  //   console.log(berries)
+  berries.map(function (berry) {
+    urls.push(data[berry].url);
+  });
+  return urls
+}
+
+function getBerryData(urls) {
+    urls = getUrls;
+    console.log(urls)
+}
+
+~~~
