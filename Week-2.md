@@ -61,3 +61,6 @@ Verder heb ik ook een poging gedaan om de oogkleuren te filteren, maar dit lukte
 
 ### API
 Ik wil iets gaan doen met muziek, dus de eerste API waar ik aan dacht was de Spotify API. Ik kreeg echter het advies om met LastFM te werken of met Soundcloud. Uiteindelijk koos ik voor LastFM, omdat Soundcloud meer gefocused leek op het uploaden van audio bestanden naar de Soundcloud en ik wil meer iets doen met bestaande muziek/zangers.
+
+# Dag 7 (2 november)
+...
