@@ -140,3 +140,18 @@ function getBerryData(urls) {
 ![Terminal berries](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/enquete_opdracht/images/berry%20data.PNG)
 
 Verder heb ik ook geprobeerd deze data in HTML weer te geven maar dit is nog niet gelukt. Ik wil per berry de data in een apart element weergeven, maar ik weet nog niet hoe ik een object aanroep met de url (aangezien dat de makkelijkste manier is om ze te onderscheiden).
+
+~~~js
+function showData(berryData) {
+  const url = "https://pokeapi.co/api/v2/berry/";
+  for (let i = 0; i < berryData.length; i++) {
+    if (berryData.url == url + i) {
+      let newArticle = document.createElement("article");
+      let addData = document.createTextNode(berry);
+      newArticle.appendChild(addData);
+      let currentArticle = document.getElementById("test");
+      document.section.insertBefore(newArticle, currentArticle);
+    }
+  }
+}
+~~~
