@@ -139,4 +139,4 @@ function getBerryData(urls) {
 ~~~
 ![Terminal berries](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/enquete_opdracht/images/berry%20data.PNG)
 
-Verder heb ik ook geprobeerd deze data in HTML weer te geven maar dit is nog niet gelukt. Ik wil per berry de data in een apart element weergeven, maar ik weet nog niet hoe ik een object aanroep met de url (aangezien dat de enige manier is om ze te onderscheiden).
+Verder heb ik ook geprobeerd deze data in HTML weer te geven maar dit is nog niet gelukt. Ik wil per berry de data in een apart element weergeven, maar ik weet nog niet hoe ik een object aanroep met de url (aangezien dat de makkelijkste manier is om ze te onderscheiden).
