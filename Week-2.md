@@ -97,3 +97,46 @@ function getBerryData(urls) {
 }
 
 ~~~
+
+# Dag 8 (3 november)
+Vandaag ben ik verder gegaan met de data uit de linkjes halen. Met de hulp van Suus heb ik de urls door kunnen geven aan andere functies. Ik heb uit de linkjes de name, firmness en flavour opgehaald. De eerste twee waren relatief makkelijk, maar de flavour was ingewikkelder. De dataset geeft flavour aan door per flavour een potency aan te geven. Achter deze potency staat een getal dat aangeeft hoe sterk de smaak is, dus ik moest door deze smaken loopen, de hoogste waarde eruitpakken en de smaak die eraan gekoppeld was meegeven. Dit zorgde voor best veel gedoe en ik heb dit nog steeds niet helemaal opgelost, aangezien sommige berries dezelfde hoogste waarden hebben op verschillende smaken. Voor nu overschrijft mijn code deze smaken waardoor alleen de laatste smaak met de hoogste potency te zien is.
+
+~~~js
+// Loopt door de detail pagina urls en haalt de data per url op.
+function getBerryData(urls) {
+  urls.map(function (url) {
+    fetch(url)
+      .then((response) => {
+        return response.json();
+      })
+      .then((data) => {
+        // Haalt de name en firmness op uit de urls.
+        let berryData = {
+          id: url,
+          name: data.name,
+          firmness: data.firmness.name,
+        };
+        const flavors = data.flavors;
+        // Loopt door de verschillende flavors en pakt de flavor met de hoogste potency eruit.
+        for (let i = 0; i < flavors.length; i++) {
+          const potency = Math.max(
+            flavors[0].potency,
+            flavors[1].potency,
+            flavors[2].potency,
+            flavors[3].potency,
+            flavors[4].potency
+          );
+          // Neemt de hoogste potency en voegt de bijpassende flavour aan de array toe.
+          if (potency == flavors[i].potency) {
+            berryData.flavour = flavors[i].flavor.name;
+          }
+        }
+        console.log(berryData);
+        // showData(berryData);
+      });
+  });
+}
+~~~
+![Terminal berries](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/enquete_opdracht/images/berry%20data.PNG)
+
+Verder heb ik ook geprobeerd deze data in HTML weer te geven maar dit is nog niet gelukt. Ik wil per berry de data in een apart element weergeven, maar ik weet nog niet hoe ik een object aanroep met de url (aangezien dat de enige manier is om ze te onderscheiden).
