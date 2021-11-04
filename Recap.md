@@ -1,0 +1,4 @@
+# Recap
+Ik ben helaas niet toegekomen aan het stylen van de data in deze opdracht, dus dit zal ik doen tijdens de D3 opdracht. Voor deze opdracht heb ik al een aantal ideeën, dus ik heb er zin in!  
+Ik heb van dit vak enorm veel geleerd, vooral over async functions. Dit onderwerp hebben we gedeeltelijk behandeld in Project: Tech, maar het ging daar veel moeizamer i.v.m. thuiswerken. Mijn topic was daar ook error handling, dus ik heb wel veel opgezocht over async en promises, maar ik kwam er alleen niet uit. Met een support groep werken helpt dus enorm.  
+Naast async/await en promises heb ik ook geleerd over het verschil tussen functional programming en object oriented programming. Ik had veel moeite met mijn code omzetten naar functions, maar ik ben hier nu beter in geworden en zal dit waarschijnlijk aanhouden, omdat het overzichtelijker voelt.
