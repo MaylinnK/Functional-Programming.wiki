@@ -1,3 +1,5 @@
+## [Home](https://github.com/MaylinnK/Functional-Programming/wiki)
+
 ## Functional programming
 * [Recap](https://github.com/MaylinnK/Functional-Programming/wiki/Recap)
 * [Peer review](https://github.com/MaylinnK/Functional-Programming/wiki/Peer-review)
