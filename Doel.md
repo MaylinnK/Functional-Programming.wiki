@@ -1,0 +1,1 @@
+Het doel van deze opdracht is om te leren hoe functional programming werkt. Dit leren we door een API in te laden waar we vervolgens data uit ophalen. Deze data moeten we opschonen m.b.v functional programming in JavaScript. Met de volgende opdracht gaan we ook met D3 aan de slag om de opgeschoonde data te visualiseren.
