@@ -16,3 +16,5 @@
 1-2: Het is goed gedocumenteerd  
 3-4: ""  
 5-6: Mooi beschreven waarom je de API gekozen hebt die je hebt. Via de code snippets kan ik goed zien wat je proces is.  
+
+:heavy_check_mark: Feedback verwerkt
