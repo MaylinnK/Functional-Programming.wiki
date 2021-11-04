@@ -195,7 +195,9 @@ function getBerryData(urls) {
   showData(berryData);
 }
 ~~~
-Nu had ik eindelijk een array met alle objecten, dus probeerde ik weer de eerder weergegeven functie uit te voeren om de data in de HTML te zetten. Dit lukte natuurlijk niet. :'D  `map()` werkte simpelweg niet en een for-loop lukte niet, omdat berryData.length undefined was. 
+Nu had ik eindelijk een array met alle objecten, dus probeerde ik weer de eerder weergegeven functie uit te voeren om de data in de HTML te zetten. Dit lukte natuurlijk niet. :'D  
+De `map()` functie werkte simpelweg niet en een for-loop lukte niet, omdat berryData.length undefined was.  
+Samen met Christiaan heb ik deze functie geschreven om te kijken wat er misging, maar de console maakte het niet erg duidelijk.
 ~~~js
 function showData(berryData) {
   const url = "https://pokeapi.co/api/v2/berry/";
@@ -208,6 +210,39 @@ function showData(berryData) {
 }
 ~~~
 
-Samen met Christiaan heb ik deze functie geschreven om te kijken wat er misgaat. Dit stond in de console:
 ![Console berrydata array](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/enquete_opdracht/images/Berrydata%20probleem.PNG)  
-De 'blueberry' die we hebben toegevoegd wordt gezien in berryData.length, maar de andere objecten niet.
+
+De 'blueberry' die we hebben toegevoegd wordt gezien in berryData.length, maar de andere objecten niet. Omdat ik helemaal vastliep op dit probleem ben ik maar verder gegaan aan de documentatie. 
+
+Ik heb later om hulp gevraagd met het probleem aan Robert en hij zei dat het een async probleem was. Hij heeft het opgelost met `Promise.all()`. Dit zegt dat de code in deze promise pas wordt uitgevoerd als de `.then`'s klaar zijn. Dit heeft het probleem opgelost, dus kon ik weer verder met het weergeven van de data in de HTML.  
+Oplossing:
+~~~js
+// Wacht tot de fetch resultaten in de array zijn gepushed en geeft vervolgens berryData mee aan showData()
+  Promise.all(berryData).then((data) => {
+    showData(data);
+  });
+~~~
+
+De HTML code werkte dit keer wel, omdat alle problemen met loopende functies en async waren opgelost.
+~~~js
+// Loopt door alle berries, maakt per berry een nieuwe article aan met de data en insert deze in het section-element.
+function showData(berryData) {
+  berryData.map((berry) => {
+    let newArticle = document.createElement("article");
+    let addData = document.createTextNode(
+      berry.name + "\n" + berry.firmness + "\n" + berry.flavour
+    );
+    newArticle.appendChild(addData);
+    let currentArticle = document.getElementById("test");
+    document.querySelector("section").insertBefore(newArticle, currentArticle);
+  });
+}
+
+~~~
+Ik ben blij met dit resultaat. Ik had het wel kunnen verbeteren met wat meer werk, door per berry 1 < article > aan te maken en elke variabele in een < p > te zetten, maar dit laat ik wel over voor de volgende opdracht met D3.  
+
+![](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/enquete_opdracht/images/HTML%20Berries.PNG)
+
+Voor de D3 opdracht heb ik ook al een idee voor het visualiseren van berry smaken. De smaken zijn namelijk aangegeven met een potency nummer per smaak, dus dit kan ik weergeven in een soort skillgraph.
+
+![](https://raw.githubusercontent.com/MaylinnK/Functional-Programming/main/enquete_opdracht/images/skill%20grafiek.jpg)
